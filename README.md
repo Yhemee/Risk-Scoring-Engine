@@ -13,11 +13,15 @@ Each factor adds points to a risk score. The score is compared with two threshol
 
 | Score | Decision |
 |---|---|
-| below [2] | PERMIT |
-| [ 2] to [ 1] | STEP-UP MFA REQUIRED |
-| [1] or above | DENY |
+| below 30 | PERMIT |
+| 30 to 59 | STEP-UP MFA REQUIRED |
+| 60 or above | DENY |
 
-**Override rule:** a pattern of repeated failed attempts (5 or more) is treated as suspected brute force and forces DENY, whatever the score.
+**Hard rules that override the score:**
+- 5 or more failed attempts: DENY (suspected brute force)
+- Privileged role on a non-compliant device: DENY
+- Privileged role from a high-risk location: DENY
+- Privileged role with any lower score: STEP-UP (privileged access always requires MFA)
 
 Every response includes the score and the reasons behind the decision, so each decision can be explained to an auditor.
 

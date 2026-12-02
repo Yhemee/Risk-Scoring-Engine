@@ -13,9 +13,9 @@ Each factor adds points to a risk score. The score is compared with two threshol
 
 | Score | Decision |
 |---|---|
-| below [CHECK: step-up threshold] | PERMIT |
-| [CHECK: step-up threshold] to [CHECK: deny threshold - 1] | STEP-UP MFA REQUIRED |
-| [CHECK: deny threshold] or above | DENY |
+| below [2] | PERMIT |
+| [ 2] to [ 1] | STEP-UP MFA REQUIRED |
+| [1] or above | DENY |
 
 **Override rule:** a pattern of repeated failed attempts (5 or more) is treated as suspected brute force and forces DENY, whatever the score.
 

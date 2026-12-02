@@ -10,7 +10,7 @@ Synthetic data only. Never point this at real users or credentials.
 import json
 import sqlite3
 from datetime import datetime, timezone
-
+import os
 import pyotp
 from flask import Flask, jsonify, request
 
@@ -86,6 +86,4 @@ def audit():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
-if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000)
+    app.run(host=os.environ.get("APP_HOST", "127.0.0.1"), port=5000)
